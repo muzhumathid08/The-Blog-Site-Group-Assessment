@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Daily Draft – Home</title>
+
+  <!-- Task 1: Bootstrap CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ── Task 2: Colour palette ──────────────────────────
+       --clr-ink    : deep charcoal headline colour
+       --clr-parchment : warm off-white page background
+       --clr-accent : muted terracotta accent
+       --clr-muted  : steel-blue secondary text
+    ─────────────────────────────────────────────────── */
+    :root {
+      --clr-ink:       #1c1c1e;
+      --clr-parchment: #f5f0e8;
+      --clr-accent:    #c0552a;
+      --clr-muted:     #4a6274;
+      --clr-rule:      #d4c9b4;
+    }
+
+    body {
+      background-color: var(--clr-parchment);
+      color: var(--clr-ink);
+      font-family: 'Source Serif 4', serif;
+    }
+
+    /* Navbar */
+    .navbar { background-color: var(--clr-ink) !important; border-bottom: 3px solid var(--clr-accent); }
+    .navbar-brand { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--clr-parchment) !important; letter-spacing: .04em; }
+    .nav-link { color: var(--clr-rule) !important; font-size: .9rem; text-transform: uppercase; letter-spacing: .1em; }
+    .nav-link:hover, .nav-link.active { color: var(--clr-accent) !important; }
+
+    /* Hero banner */
+    .hero {
+      background-color: var(--clr-ink);
+      color: var(--clr-parchment);
+      padding: 3.5rem 1rem;
+      border-bottom: 4px solid var(--clr-accent);
+    }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.15; }
+    .hero p  { color: var(--clr-rule); font-style: italic; }
+
+    /* Sidebar */
+    .sidebar-heading { font-family: 'Playfair Display', serif; font-size: 1rem; text-transform: uppercase; letter-spacing: .12em; color: var(--clr-accent); border-bottom: 2px solid var(--clr-rule); padding-bottom: .35rem; margin-bottom: 1rem; }
+    .sidebar-item { border-bottom: 1px solid var(--clr-rule); padding: .6rem 0; font-size: .88rem; }
+    .sidebar-item a { color: var(--clr-muted); text-decoration: none; }
+    .sidebar-item a:hover { color: var(--clr-accent); }
+
+    /* Card overrides */
+    .card { background: #fff; border: 1px solid var(--clr-rule); border-radius: 2px; }
+    .card-title { font-family: 'Playfair Display', serif; color: var(--clr-ink); }
+    .card-text  { font-size: .9rem; color: #444; line-height: 1.7; }
+    .tag { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--clr-accent); }
+    .read-more { font-size: .82rem; color: var(--clr-muted); text-decoration: none; font-weight: 600; letter-spacing: .06em; }
+    .read-more:hover { color: var(--clr-accent); }
+
+    /* Footer */
+    footer { background-color: var(--clr-ink); color: var(--clr-rule); font-size: .85rem; }
+    footer a { color: var(--clr-rule); }
+    footer h6 { font-family: 'Playfair Display', serif; color: var(--clr-parchment); letter-spacing: .08em; }
+    .footer-rule { border-color: var(--clr-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-md">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">The Daily Draft</a>
+      <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-3">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero text-center">
+    <div class="container">
+      <p class="tag mb-2">Est. 2025 · Vol. 1</p>
+      <h1>Stories Worth Reading,<br/>Ideas Worth Sharing</h1>
+      <p class="mt-2 mb-0">A collaborative blog by curious minds.</p>
+    </div>
+  </header>
+
+  <!-- Main grid: left sidebar | content | right sidebar -->
+  <main class="container my-5">
+    <div class="row g-4">
+
+      <!-- Left sidebar (col-2) -->
+      <aside class="col-md-2">
+        <p class="sidebar-heading">Categories</p>
+        <div class="sidebar-item"><a href="#">Technology</a></div>
+        <div class="sidebar-item"><a href="#">Design</a></div>
+        <div class="sidebar-item"><a href="#">Culture</a></div>
+        <div class="sidebar-item"><a href="#">Science</a></div>
+        <div class="sidebar-item"><a href="#">Opinion</a></div>
+
+        <p class="sidebar-heading mt-4">Archive</p>
+        <div class="sidebar-item"><a href="#">June 2025</a></div>
+        <div class="sidebar-item"><a href="#">May 2025</a></div>
+        <div class="sidebar-item"><a href="#">April 2025</a></div>
+      </aside>
+
+      <!-- Middle content (col-8) -->
+      <section class="col-md-8">
+        <!-- Featured post -->
+        <div class="card mb-4 p-3">
+          <span class="tag">Featured</span>
+          <h2 class="card-title mt-1" style="font-size:1.6rem;">The Future of Human–Computer Interaction</h2>
+          <p class="card-text">For decades, the dominant paradigm of computing has been the desktop metaphor — files, folders, windows stacked atop one another. But a new era is taking shape, one where computers understand context, intent, and nuance in ways that feel less like operating a machine and more like thinking alongside one.</p>
+          <a href="#" class="read-more">Continue reading →</a>
+        </div>
+
+        <!-- Post grid -->
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="card h-100 p-3">
+              <span class="tag">Design</span>
+              <h5 class="card-title mt-1">Why Whitespace Is Not Empty</h5>
+              <p class="card-text">Good design is as much about what you leave out as what you put in. Whitespace breathes life into layouts and guides the eye effortlessly.</p>
+              <a href="#" class="read-more">Read more →</a>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card h-100 p-3">
+              <span class="tag">Science</span>
+              <h5 class="card-title mt-1">Deep-Sea Discoveries of 2025</h5>
+              <p class="card-text">Researchers mapping the Mariana Trench have catalogued over 200 previously unknown species this year alone, reshaping our understanding of life.</p>
+              <a href="#" class="read-more">Read more →</a>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card h-100 p-3">
+              <span class="tag">Culture</span>
+              <h5 class="card-title mt-1">The Return of Slow Travel</h5>
+              <p class="card-text">As flight costs climb and climate awareness grows, a new generation of travellers is choosing trains, ships, and weeks-long road trips over quick hops.</p>
+              <a href="#" class="read-more">Read more →</a>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="card h-100 p-3">
+              <span class="tag">Opinion</span>
+              <h5 class="card-title mt-1">Are We Reading Enough?</h5>
+              <p class="card-text">Attention spans are shrinking, screen time is ballooning — yet book sales are quietly rising. What does this contradiction tell us about modern life?</p>
+              <a href="#" class="read-more">Read more →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right sidebar (col-2) -->
+      <aside class="col-md-2">
+        <p class="sidebar-heading">Popular</p>
+        <div class="sidebar-item"><a href="#">AI and Creativity</a></div>
+        <div class="sidebar-item"><a href="#">City Cycling Guide</a></div>
+        <div class="sidebar-item"><a href="#">Minimalist Living</a></div>
+        <div class="sidebar-item"><a href="#">Remote Work Tips</a></div>
+
+        <p class="sidebar-heading mt-4">Tags</p>
+        <div class="d-flex flex-wrap gap-1 mt-1">
+          <span class="badge" style="background:var(--clr-muted)">Tech</span>
+          <span class="badge" style="background:var(--clr-accent)">Design</span>
+          <span class="badge" style="background:var(--clr-muted)">Nature</span>
+          <span class="badge" style="background:var(--clr-accent)">Travel</span>
+          <span class="badge" style="background:var(--clr-muted)">Books</span>
+        </div>
+      </aside>
+
+    </div><!-- /row -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h6>The Daily Draft</h6>
+          <p class="mb-0">A student blog project exploring ideas, technology, and culture.</p>
+        </div>
+        <div class="col-md-4">
+          <h6>Contact</h6>
+          <p class="mb-1">📧 <a href="mailto:team@dailydraft.dev">team@dailydraft.dev</a></p>
+          <p class="mb-0">📍 Vancouver, BC, Canada</p>
+        </div>
+        <div class="col-md-4">
+          <h6>The Team</h6>
+          <ul class="list-unstyled mb-0">
+            <li>Alex Johnson</li>
+            <li>Maria Santos</li>
+            <li>David Kim</li>
+            <li>Priya Patel</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-rule mt-4"/>
+      <p class="text-center mb-0" style="font-size:.8rem;">© 2025 The Daily Draft · Built with Bootstrap 5</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
